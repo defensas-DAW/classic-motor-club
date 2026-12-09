@@ -1,1 +1,34 @@
-<p>catalog works!</p>
+<h1>Catálogo de vehículos</h1>
+
+<fieldset disabled>
+  <legend>Filtros del catálogo</legend>
+  <p>
+    <label for="buscar-modelo">Marca o modelo</label>
+    <input id="buscar-modelo" type="search" name="busqueda" />
+  </p>
+  <p>
+    <label for="filtrar-categoria">Categoría</label>
+    <select id="filtrar-categoria" name="categoria">
+      <option value="">Todas las categorías</option>
+      <option value="regularidad">Regularidad histórica</option>
+    </select>
+  </p>
+  <p>Filtros pendientes de activación.</p>
+</fieldset>
+
+<section>
+  <h2>Vehículos participantes</h2>
+  <article>
+    <h3>Renault 5 Turbo</h3>
+    <p>Compacto francés de motor central, desarrollado para competir en rallies.</p>
+    <dl>
+      <dt>Año</dt>
+      <dd>1982</dd>
+      <dt>Categoría</dt>
+      <dd>Regularidad histórica</dd>
+      <dt>Potencia</dt>
+      <dd>160 CV</dd>
+    </dl>
+    <a href="vehiculo/1">Ver ficha técnica del Renault 5 Turbo</a>
+  </article>
+</section>

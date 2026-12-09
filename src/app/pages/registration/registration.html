@@ -1,1 +1,51 @@
-<p>registration works!</p>
+<h1>Inscripción</h1>
+<p>Todos los campos son obligatorios.</p>
+
+<form method="post">
+  <fieldset>
+    <legend>Datos del participante</legend>
+    <p>
+      <label for="nombre">Nombre y apellidos</label>
+      <input id="nombre" name="nombre" type="text" autocomplete="name" required />
+    </p>
+    <p>
+      <label for="correo">Correo electrónico</label>
+      <input id="correo" name="correo" type="email" autocomplete="email" required />
+    </p>
+  </fieldset>
+
+  <fieldset>
+    <legend>Datos del vehículo</legend>
+    <p>
+      <label for="marca">Marca</label>
+      <input id="marca" name="marca" type="text" required />
+    </p>
+    <p>
+      <label for="modelo">Modelo</label>
+      <input id="modelo" name="modelo" type="text" required />
+    </p>
+    <p>
+      <label for="anio">Año de fabricación (4 cifras)</label>
+      <input
+        id="anio"
+        name="anio"
+        type="text"
+        inputmode="numeric"
+        pattern="[0-9]{4}"
+        maxlength="4"
+        required
+      />
+    </p>
+    <p>
+      <label for="categoria">Categoría</label>
+      <select id="categoria" name="categoria" required>
+        <option value="">Selecciona una categoría</option>
+        <option value="regularidad">Regularidad histórica</option>
+        <option value="concentracion">Concentración histórica</option>
+      </select>
+    </p>
+  </fieldset>
+
+  <p><button type="submit" disabled>Enviar inscripción</button></p>
+  <p>Envío pendiente de habilitar.</p>
+</form>
