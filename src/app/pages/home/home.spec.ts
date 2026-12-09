@@ -1,21 +1,23 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
+import vehicles from '../../data/vehicles.json';
 import { Home } from './home';
 
 describe('Home', () => {
-  let component: Home;
-  let fixture: ComponentFixture<Home>;
-
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Home],
     }).compileComponents();
-
-    fixture = TestBed.createComponent(Home);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('should render a card for each featured vehicle', async () => {
+    const fixture = TestBed.createComponent(Home);
+    await fixture.whenStable();
+
+    const page = fixture.nativeElement as HTMLElement;
+    const cards = page.querySelectorAll('app-vehicle-card h3');
+    const featuredNames = vehicles
+      .filter((vehicle) => vehicle.featured)
+      .map((vehicle) => vehicle.name);
+    expect(Array.from(cards, (heading) => heading.textContent)).toEqual(featuredNames);
   });
 });

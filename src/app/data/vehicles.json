@@ -1,0 +1,44 @@
+[
+  {
+    "id": "seat-600-d",
+    "name": "SEAT 600 D",
+    "year": 1965,
+    "category": "Turismo clásico",
+    "description": "Un coche urbano de dos puertas que popularizó el automóvil en España.",
+    "powerCv": 25,
+    "displacementCc": 767,
+    "history": "La versión D sustituyó al 600 N en 1963 e incorporó un motor trasero de mayor cilindrada. El SEAT 600 se convirtió en un coche familiar muy popular en España.",
+    "featured": true,
+    "ownerName": "Lucía",
+    "ownerSurname": "Vega",
+    "ownerEmail": "lucia.vega@example.com"
+  },
+  {
+    "id": "alpine-a110",
+    "name": "Alpine A110",
+    "year": 1972,
+    "category": "Deportivo clásico",
+    "description": "Deportivo ligero de carrocería baja, conocido por su trayectoria en rallies.",
+    "powerCv": 122,
+    "displacementCc": 1565,
+    "history": "La versión 1600 S formaba parte de la gama de 1972. Con el A110, Alpine ganó el título de constructores del Mundial de Rallies en 1973.",
+    "featured": true,
+    "ownerName": "Mateo",
+    "ownerSurname": "Ríos",
+    "ownerEmail": "mateo.rios@example.com"
+  },
+  {
+    "id": "volkswagen-escarabajo",
+    "name": "Volkswagen Escarabajo",
+    "year": 1970,
+    "category": "Turismo clásico",
+    "description": "Un turismo de carrocería redondeada y motor trasero.",
+    "powerCv": 50,
+    "displacementCc": 1584,
+    "history": "La versión 1302 S llegó en 1970 con un motor de 1,6 litros y una suspensión delantera McPherson.",
+    "featured": false,
+    "ownerName": "Clara",
+    "ownerSurname": "Montes",
+    "ownerEmail": "clara.montes@example.com"
+  }
+]

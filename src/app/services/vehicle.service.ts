@@ -1,0 +1,10 @@
+import { Injectable } from '@angular/core';
+import vehicles from '../data/vehicles.json';
+import type { Vehicle } from '../models/vehicle';
+
+@Injectable({ providedIn: 'root' })
+export class VehicleService {
+  getFeaturedVehicles(): Vehicle[] {
+    return vehicles.filter((vehicle) => vehicle.featured);
+  }
+}

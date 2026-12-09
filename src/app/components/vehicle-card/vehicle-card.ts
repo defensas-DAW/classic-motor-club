@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
+import type { Vehicle } from '../../models/vehicle';
 
 @Component({
   imports: [],
@@ -6,4 +7,6 @@ import { Component } from '@angular/core';
   styleUrl: './vehicle-card.scss',
   templateUrl: './vehicle-card.html',
 })
-export class VehicleCard {}
+export class VehicleCard {
+  readonly vehicle = input.required<Vehicle>();
+}

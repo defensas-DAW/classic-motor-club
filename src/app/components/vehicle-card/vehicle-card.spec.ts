@@ -1,21 +1,22 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
+import vehicles from '../../data/vehicles.json';
 import { VehicleCard } from './vehicle-card';
 
 describe('VehicleCard', () => {
-  let component: VehicleCard;
-  let fixture: ComponentFixture<VehicleCard>;
-
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [VehicleCard],
     }).compileComponents();
-
-    fixture = TestBed.createComponent(VehicleCard);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('should display the supplied vehicle', async () => {
+    const vehicle = vehicles[0];
+    const fixture = TestBed.createComponent(VehicleCard);
+    fixture.componentRef.setInput('vehicle', vehicle);
+    await fixture.whenStable();
+
+    const card = fixture.nativeElement as HTMLElement;
+    expect(card.querySelector('h3')?.textContent).toBe(vehicle.name);
+    expect(card.textContent).toContain(`${vehicle.powerCv} CV`);
   });
 });

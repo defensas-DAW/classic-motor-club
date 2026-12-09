@@ -6,11 +6,11 @@
 
 <section>
   <h2>Vehículos destacados</h2>
-  <article>
-    <h3>Renault 5 Turbo</h3>
-    <p>Compacto francés de motor central, desarrollado para competir en rallies.</p>
-    <a href="vehiculo/1">Ver ficha técnica del Renault 5 Turbo</a>
-  </article>
+  @for (vehicle of featuredVehicles; track vehicle.id) {
+    <app-vehicle-card [vehicle]="vehicle" />
+  } @empty {
+    <p>Aún no hay vehículos destacados.</p>
+  }
   <p><a href="catalogo">Ver catálogo completo</a></p>
 </section>
 
@@ -30,4 +30,3 @@
     <figcaption>El punto de encuentro es el Recinto ferial de Collado Villalba, Madrid.</figcaption>
   </figure>
 </section>
-
