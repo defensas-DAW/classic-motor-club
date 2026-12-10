@@ -7,4 +7,8 @@ export class VehicleService {
   getFeaturedVehicles(): Vehicle[] {
     return vehicles.filter((vehicle) => vehicle.featured);
   }
+
+  getVehicleById(id: string): Vehicle | undefined {
+    return vehicles.find((vehicle) => vehicle.id === id);
+  }
 }

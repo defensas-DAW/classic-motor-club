@@ -12,4 +12,6 @@
     <dt>Potencia</dt>
     <dd>{{ item.powerCv }} CV</dd>
   </dl>
+
+  <a [routerLink]="['/vehiculo', item.id]">Ver ficha técnica de {{ item.name }}</a>
 </article>

@@ -1,9 +1,23 @@
-import { Component } from '@angular/core';
+import { AsyncPipe } from '@angular/common';
+import { Component, inject } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { map } from 'rxjs';
+import { VehicleService } from '../../services/vehicle.service';
 
 @Component({
-  imports: [],
+  imports: [AsyncPipe],
   selector: 'app-vehicle-detail',
   styleUrl: './vehicle-detail.scss',
   templateUrl: './vehicle-detail.html',
 })
-export class VehicleDetail {}
+export class VehicleDetail {
+  private readonly route = inject(ActivatedRoute);
+  private readonly vehicleService = inject(VehicleService);
+
+  protected readonly vehicle$ = this.route.paramMap.pipe(
+    map((params) => {
+      const id = params.get('id');
+      return id === null ? undefined : this.vehicleService.getVehicleById(id);
+    }),
+  );
+}

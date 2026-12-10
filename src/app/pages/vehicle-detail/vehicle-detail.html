@@ -1,33 +1,29 @@
-<article>
-  <h1>Renault 5 Turbo</h1>
-  <p>Compacto francés de motor central, desarrollado para competir en rallies.</p>
+@if (vehicle$ | async; as vehicle) {
+  <article>
+    <h1>{{ vehicle.name }}</h1>
+    <p>{{ vehicle.description }}</p>
 
-  <section>
-    <h2>Ficha técnica</h2>
-    <dl>
-      <dt>Año</dt>
-      <dd>1982</dd>
-      <dt>Categoría</dt>
-      <dd>Regularidad histórica</dd>
-      <dt>Potencia</dt>
-      <dd>160 CV</dd>
-      <dt>Motor</dt>
-      <dd>Central turboalimentado</dd>
-      <dt>Tracción</dt>
-      <dd>Trasera</dd>
-    </dl>
-  </section>
+    <section>
+      <h2>Ficha técnica</h2>
+      <dl>
+        <dt>Año</dt>
+        <dd>{{ vehicle.year }}</dd>
+        <dt>Categoría</dt>
+        <dd>{{ vehicle.category }}</dd>
+        <dt>Potencia</dt>
+        <dd>{{ vehicle.powerCv }} CV</dd>
+        <dt>Cilindrada</dt>
+        <dd>{{ vehicle.displacementCc }} cm³</dd>
+      </dl>
+    </section>
 
-  <section>
-    <h2>Historial</h2>
-    <p>
-      Renault desarrolló el 5 Turbo para los rallies. En la versión de calle, el motor se situó
-      detrás de los asientos delanteros y transmitía la potencia a las ruedas traseras.
-    </p>
-    <p>
-      Este ejemplar forma parte de la categoría de regularidad histórica del catálogo de ejemplo.
-    </p>
-  </section>
-</article>
+    <section>
+      <h2>Historial</h2>
+      <p>{{ vehicle.history }}</p>
+    </section>
+  </article>
+} @else {
+  <h1>Vehículo no encontrado</h1>
+}
 
 <p><a href="catalogo">Volver al catálogo de vehículos</a></p>
