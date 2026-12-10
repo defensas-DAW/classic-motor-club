@@ -4,6 +4,10 @@ import type { Vehicle } from '../models/vehicle';
 
 @Injectable({ providedIn: 'root' })
 export class VehicleService {
+  getVehicles(): Vehicle[] {
+    return vehicles;
+  }
+
   getFeaturedVehicles(): Vehicle[] {
     return vehicles.filter((vehicle) => vehicle.featured);
   }
