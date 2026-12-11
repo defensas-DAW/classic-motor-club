@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { VehicleCard } from '../../components/vehicle-card/vehicle-card';
 import { VehicleService } from '../../services/vehicle.service';
 
@@ -9,5 +9,9 @@ import { VehicleService } from '../../services/vehicle.service';
   templateUrl: './home.html',
 })
 export class Home {
-  protected readonly featuredVehicles = inject(VehicleService).getFeaturedVehicles();
+  protected readonly vehicles = inject(VehicleService).vehicles;
+
+  protected readonly featuredVehicles = computed(() =>
+    this.vehicles().filter((vehicle) => vehicle.featured),
+  );
 }

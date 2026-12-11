@@ -1,51 +1,71 @@
-<h1>Inscripción</h1>
+<h1>Inscripción al rally</h1>
 <p>Todos los campos son obligatorios.</p>
 
-<form method="post">
+<form #registrationForm (submit)="register($event, registrationForm)" (input)="message.set('')">
   <fieldset>
     <legend>Datos del participante</legend>
+
     <p>
-      <label for="nombre">Nombre y apellidos</label>
-      <input id="nombre" name="nombre" type="text" autocomplete="name" required />
+      <label for="inscripcion-nombre">Nombre</label>
+      <input id="inscripcion-nombre" name="nombre" type="text" autocomplete="given-name" pattern=".*\S.*" required />
     </p>
+
     <p>
-      <label for="correo">Correo electrónico</label>
-      <input id="correo" name="correo" type="email" autocomplete="email" required />
+      <label for="inscripcion-apellidos">Apellidos</label>
+      <input id="inscripcion-apellidos" name="apellidos" type="text" autocomplete="family-name" pattern=".*\S.*"
+        required />
+    </p>
+
+    <p>
+      <label for="inscripcion-correo">Correo electrónico</label>
+      <input id="inscripcion-correo" name="correo" type="email" autocomplete="email" required />
     </p>
   </fieldset>
 
   <fieldset>
     <legend>Datos del vehículo</legend>
+
     <p>
-      <label for="marca">Marca</label>
-      <input id="marca" name="marca" type="text" required />
+      <label for="inscripcion-marca">Marca</label>
+      <input id="inscripcion-marca" name="marca" type="text" pattern=".*\S.*" required />
     </p>
+
     <p>
-      <label for="modelo">Modelo</label>
-      <input id="modelo" name="modelo" type="text" required />
+      <label for="inscripcion-modelo">Modelo</label>
+      <input id="inscripcion-modelo" name="modelo" type="text" pattern=".*\S.*" required />
     </p>
+
     <p>
-      <label for="anio">Año de fabricación (4 cifras)</label>
-      <input
-        id="anio"
-        name="anio"
-        type="text"
-        inputmode="numeric"
-        pattern="[0-9]{4}"
-        maxlength="4"
-        required
-      />
+      <label for="inscripcion-anio">Año de fabricación</label>
+      <input id="inscripcion-anio" name="anio" type="number" min="1886" [max]="currentYear" required />
     </p>
+
     <p>
-      <label for="categoria">Categoría</label>
-      <select id="categoria" name="categoria" required>
+      <label for="inscripcion-categoria">Categoría</label>
+      <select id="inscripcion-categoria" name="categoria" required>
         <option value="">Selecciona una categoría</option>
-        <option value="regularidad">Regularidad histórica</option>
-        <option value="concentracion">Concentración histórica</option>
+        <option value="Turismo clásico">Turismo clásico</option>
+        <option value="Deportivo clásico">Deportivo clásico</option>
       </select>
+    </p>
+
+    <p>
+      <label for="inscripcion-potencia">Potencia (CV)</label>
+      <input id="inscripcion-potencia" name="potencia" type="number" min="1" required />
+    </p>
+
+    <p>
+      <label for="inscripcion-cilindrada">Cilindrada (cm³)</label>
+      <input id="inscripcion-cilindrada" name="cilindrada" type="number" min="1" required />
+    </p>
+
+    <p>
+      <label for="inscripcion-historial">Descripción e historial</label>
+      <textarea id="inscripcion-historial" name="historial" required></textarea>
     </p>
   </fieldset>
 
-  <p><button type="submit" disabled>Enviar inscripción</button></p>
-  <p>Envío pendiente de habilitar.</p>
+  <p><button type="submit">Enviar inscripción</button></p>
 </form>
+
+<p role="status">{{ message() }}</p>

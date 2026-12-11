@@ -1,7 +1,6 @@
-@if (vehicle$ | async; as vehicle) {
+@if (vehicle(); as vehicle) {
   <article>
     <h1>{{ vehicle.name }}</h1>
-    <p>{{ vehicle.description }}</p>
 
     <section>
       <h2>Ficha técnica</h2>
@@ -21,9 +20,22 @@
       <h2>Historial</h2>
       <p>{{ vehicle.history }}</p>
     </section>
+
+    <section>
+      <h2>Datos del propietario</h2>
+      <dl>
+        <dt>Nombre</dt>
+        <dd>{{ vehicle.ownerName }}</dd>
+        <dt>Apellidos</dt>
+        <dd>{{ vehicle.ownerSurname }}</dd>
+        <dt>Correo electrónico</dt>
+        <dd>{{ vehicle.ownerEmail }}</dd>
+      </dl>
+    </section>
   </article>
 } @else {
   <h1>Vehículo no encontrado</h1>
 }
+
 
 <p><a href="catalogo">Volver al catálogo de vehículos</a></p>

@@ -2,10 +2,12 @@
 
 <fieldset>
   <legend>Filtros del catálogo</legend>
+
   <p>
     <label for="buscar-modelo">Marca o modelo</label>
     <input #searchInput id="buscar-modelo" type="search" name="busqueda" (input)="searchText.set(searchInput.value)" />
   </p>
+
   <p>
     <label for="filtrar-categoria">Categoría</label>
     <select #categorySelect id="filtrar-categoria" name="categoria"
@@ -16,6 +18,7 @@
       }
     </select>
   </p>
+  
 </fieldset>
 
 <section>

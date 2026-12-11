@@ -9,9 +9,9 @@ import { VehicleService } from '../../services/vehicle.service';
   templateUrl: './catalog.html',
 })
 export class Catalog {
-  private readonly vehicles = inject(VehicleService).getVehicles();
+  private readonly vehicles = inject(VehicleService).vehicles;
 
-  protected readonly categories = [...new Set(this.vehicles.map((vehicle) => vehicle.category))];
+  protected readonly categories = [...new Set(this.vehicles().map((vehicle) => vehicle.category))];
   protected readonly searchText = signal('');
   protected readonly selectedCategory = signal('');
 
@@ -19,7 +19,7 @@ export class Catalog {
     const search = this.searchText().trim().toLowerCase();
     const category = this.selectedCategory();
 
-    return this.vehicles.filter((vehicle) => {
+    return this.vehicles().filter((vehicle) => {
       const matchesSearch = vehicle.name.toLowerCase().includes(search);
       const matchesCategory = category === '' || vehicle.category === category;
       return matchesSearch && matchesCategory;

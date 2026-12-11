@@ -6,7 +6,7 @@
 
 <section>
   <h2>Vehículos destacados</h2>
-  @for (vehicle of featuredVehicles; track vehicle.id) {
+  @for (vehicle of featuredVehicles(); track vehicle.id) {
     <app-vehicle-card [vehicle]="vehicle" />
   } @empty {
     <p>Aún no hay vehículos destacados.</p>
