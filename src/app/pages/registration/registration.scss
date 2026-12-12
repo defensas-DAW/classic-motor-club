@@ -1,0 +1,55 @@
+.registration {
+  display: grid;
+  gap: 1rem;
+  max-width: 56rem;
+  padding-block: 1rem;
+
+  &__heading,
+  &__text,
+  &__group,
+  &__field {
+    margin: 0;
+  }
+
+  &__form,
+  &__fields {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  &__group {
+    min-width: 0;
+    padding: 0.75rem;
+  }
+
+  &__field {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  &__control {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  &__control--multiline {
+    min-height: 6rem;
+  }
+
+  @media (min-width: 768px) {
+    &__form {
+      gap: 1rem;
+    }
+
+    &__fields {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    &__field--wide {
+      grid-column: 1 / -1;
+    }
+  }
+}

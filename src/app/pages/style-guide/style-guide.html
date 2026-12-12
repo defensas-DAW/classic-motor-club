@@ -1,97 +1,110 @@
-<h1>Guía de estilo</h1>
+<div class="style-guide">
+  <h1 class="style-guide__heading">Guía de estilo</h1>
 
-<section>
-  <h2>Paleta cromática</h2>
-  <dl>
-    <dt>Cuero</dt>
-    <dd><code>#704A36</code></dd>
-    <dt>Cromado</dt>
-    <dd><code>#C0C0C0</code></dd>
-    <dt>Verde carreras</dt>
-    <dd><code>#004225</code></dd>
-    <dt>Burdeos</dt>
-    <dd><code>#6D2437</code></dd>
-  </dl>
-</section>
+  <div class="style-guide__sections">
+    <section class="style-guide__section">
+      <h2 class="style-guide__heading">Paleta cromática</h2>
+      <dl class="style-guide__data">
+        <dt>Cuero</dt>
+        <dd class="style-guide__value"><code>#704A36</code></dd>
+        <dt>Cromado</dt>
+        <dd class="style-guide__value"><code>#C0C0C0</code></dd>
+        <dt>Verde carreras</dt>
+        <dd class="style-guide__value"><code>#004225</code></dd>
+        <dt>Burdeos</dt>
+        <dd class="style-guide__value"><code>#6D2437</code></dd>
+      </dl>
+    </section>
 
-<section>
-  <h2>Jerarquía tipográfica</h2>
-  <h3>Título de sección</h3>
-  <h4>Subtítulo</h4>
-  <p>Texto de ejemplo para las descripciones del catálogo y del programa.</p>
-</section>
+    <section class="style-guide__section">
+      <h2 class="style-guide__heading">Jerarquía tipográfica</h2>
+      <h3 class="style-guide__heading">Título de sección</h3>
+      <h4 class="style-guide__heading">Subtítulo</h4>
+      <p class="style-guide__text">
+        Texto de ejemplo para las descripciones del catálogo y del programa.
+      </p>
+    </section>
 
-<section>
-  <h2>Botones</h2>
-  <p>Prueba el botón en reposo, al pasar el puntero, al enfocarlo con Tab y al pulsarlo.</p>
-  <button type="button">Botón de ejemplo</button>
-  <button type="button" disabled>Botón deshabilitado</button>
-</section>
+    <section class="style-guide__section">
+      <h2 class="style-guide__heading">Botones</h2>
+      <p class="style-guide__text">
+        Prueba el botón en reposo, al pasar el puntero, al enfocarlo con Tab y al pulsarlo.
+      </p>
+      <div class="style-guide__buttons">
+        <button type="button">Botón de ejemplo</button>
+        <button type="button" disabled>Botón deshabilitado</button>
+      </div>
+    </section>
 
-<section>
-  <h2>Componentes base</h2>
-  @if (exampleVehicle; as vehicle) {
-    <app-vehicle-card [vehicle]="vehicle" />
-  }
-</section>
+    <section class="style-guide__section">
+      <h2 class="style-guide__heading">Componentes base</h2>
+      @if (exampleVehicle; as vehicle) {
+        <app-vehicle-card [vehicle]="vehicle" />
+      }
+    </section>
 
-<section>
-  <h2>Controles de formulario</h2>
-  <fieldset>
-    <legend>Campos de ejemplo</legend>
+    <section class="style-guide__section style-guide__section--form">
+      <h2 class="style-guide__heading">Controles de formulario</h2>
+      <fieldset class="style-guide__fieldset">
+        <legend>Campos de ejemplo</legend>
+        <div class="style-guide__fields">
+          <p class="style-guide__field">
+            <label for="guia-busqueda">Marca o modelo</label>
+            <input class="style-guide__control" id="guia-busqueda" type="search" />
+          </p>
 
-    <p>
-      <label for="guia-busqueda">Marca o modelo</label>
-      <input id="guia-busqueda" type="search" />
-    </p>
+          <p class="style-guide__field">
+            <label for="guia-nombre">Nombre</label>
+            <input class="style-guide__control" id="guia-nombre" type="text" />
+          </p>
 
-    <p>
-      <label for="guia-nombre">Nombre</label>
-      <input id="guia-nombre" type="text" />
-    </p>
+          <p class="style-guide__field">
+            <label for="guia-correo">Correo electrónico</label>
+            <input class="style-guide__control" id="guia-correo" type="email" required />
+          </p>
 
-    <p>
-      <label for="guia-correo">Correo electrónico</label>
-      <input id="guia-correo" type="email" required />
-    </p>
+          <p class="style-guide__field">
+            <label for="guia-anio">Año de fabricación</label>
+            <input class="style-guide__control" id="guia-anio" type="number" min="1886" />
+          </p>
 
-    <p>
-      <label for="guia-anio">Año de fabricación</label>
-      <input id="guia-anio" type="number" min="1886" />
-    </p>
+          <p class="style-guide__field">
+            <label for="guia-categoria">Categoría</label>
+            <select class="style-guide__control" id="guia-categoria">
+              <option value="">Todas</option>
+              <option>Turismo clásico</option>
+              <option>Deportivo clásico</option>
+            </select>
+          </p>
 
-    <p>
-      <label for="guia-categoria">Categoría</label>
-      <select id="guia-categoria">
-        <option value="">Todas</option>
-        <option>Turismo clásico</option>
-        <option>Deportivo clásico</option>
-      </select>
-    </p>
+          <p class="style-guide__field">
+            <label for="guia-historial">Descripción e historial</label>
+            <textarea class="style-guide__control" id="guia-historial"></textarea>
+          </p>
+        </div>
+      </fieldset>
+    </section>
 
-    <p>
-      <label for="guia-historial">Descripción e historial</label>
-      <textarea id="guia-historial"></textarea>
-    </p>
-  </fieldset>
-</section>
+    <section class="style-guide__section">
+      <h2 class="style-guide__heading">Listas y horarios</h2>
+      <ol class="style-guide__list">
+        <li><time datetime="09:30">09:30</time> Salida del rally.</li>
+        <li><time datetime="11:00">11:00</time> Punto de control.</li>
+      </ol>
+    </section>
 
-<section>
-  <h2>Listas y horarios</h2>
-  <ol>
-    <li><time datetime="09:30">09:30</time> Salida del rally.</li>
-    <li><time datetime="11:00">11:00</time> Punto de control.</li>
-  </ol>
-</section>
-
-<section>
-  <h2>Mensajes de estado</h2>
-  <dl>
-    <dt>Confirmación</dt>
-    <dd>Inscripción confirmada. El vehículo ya está en el catálogo.</dd>
-    <dt>Sin resultados</dt>
-    <dd>No se encontraron vehículos con estos filtros.</dd>
-    <dt>Error</dt>
-    <dd>No se pudo guardar la inscripción.</dd>
-  </dl>
-</section>
+    <section class="style-guide__section">
+      <h2 class="style-guide__heading">Mensajes de estado</h2>
+      <dl class="style-guide__data">
+        <dt>Confirmación</dt>
+        <dd class="style-guide__value">
+          Inscripción confirmada. El vehículo ya está en el catálogo.
+        </dd>
+        <dt>Sin resultados</dt>
+        <dd class="style-guide__value">No se encontraron vehículos con estos filtros.</dd>
+        <dt>Error</dt>
+        <dd class="style-guide__value">No se pudo guardar la inscripción.</dd>
+      </dl>
+    </section>
+  </div>
+</div>

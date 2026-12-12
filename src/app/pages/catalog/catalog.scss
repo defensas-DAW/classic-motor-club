@@ -1,0 +1,57 @@
+.catalog {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: 1rem;
+
+  &__heading,
+  &__filters,
+  &__field,
+  &__empty {
+    margin: 0;
+  }
+
+  &__filters {
+    min-width: 0;
+    padding: 0.75rem;
+  }
+
+  &__fields,
+  &__section,
+  &__vehicles {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  &__field {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  &__control {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+  }
+
+  &__empty {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 768px) {
+    &__fields {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    &__vehicles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1440px) {
+    &__vehicles {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}

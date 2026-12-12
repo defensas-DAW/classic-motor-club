@@ -1,71 +1,148 @@
-<h1>Inscripción al rally</h1>
-<p>Todos los campos son obligatorios.</p>
+<div class="registration">
+  <h1 class="registration__heading">Inscripción al rally</h1>
+  <p class="registration__text">Todos los campos son obligatorios.</p>
 
-<form #registrationForm (submit)="register($event, registrationForm)" (input)="message.set('')">
-  <fieldset>
-    <legend>Datos del participante</legend>
+  <form
+    class="registration__form"
+    #registrationForm
+    (submit)="register($event, registrationForm)"
+    (input)="message.set('')"
+  >
+    <fieldset class="registration__group">
+      <legend>Datos del participante</legend>
+      <div class="registration__fields">
+        <p class="registration__field">
+          <label for="inscripcion-nombre">Nombre</label>
+          <input
+            class="registration__control"
+            id="inscripcion-nombre"
+            name="nombre"
+            type="text"
+            autocomplete="given-name"
+            pattern=".*\S.*"
+            required
+          />
+        </p>
 
-    <p>
-      <label for="inscripcion-nombre">Nombre</label>
-      <input id="inscripcion-nombre" name="nombre" type="text" autocomplete="given-name" pattern=".*\S.*" required />
-    </p>
+        <p class="registration__field">
+          <label for="inscripcion-apellidos">Apellidos</label>
+          <input
+            class="registration__control"
+            id="inscripcion-apellidos"
+            name="apellidos"
+            type="text"
+            autocomplete="family-name"
+            pattern=".*\S.*"
+            required
+          />
+        </p>
 
-    <p>
-      <label for="inscripcion-apellidos">Apellidos</label>
-      <input id="inscripcion-apellidos" name="apellidos" type="text" autocomplete="family-name" pattern=".*\S.*"
-        required />
-    </p>
+        <p class="registration__field registration__field--wide">
+          <label for="inscripcion-correo">Correo electrónico</label>
+          <input
+            class="registration__control"
+            id="inscripcion-correo"
+            name="correo"
+            type="email"
+            autocomplete="email"
+            required
+          />
+        </p>
+      </div>
+    </fieldset>
 
-    <p>
-      <label for="inscripcion-correo">Correo electrónico</label>
-      <input id="inscripcion-correo" name="correo" type="email" autocomplete="email" required />
-    </p>
-  </fieldset>
+    <fieldset class="registration__group">
+      <legend>Datos del vehículo</legend>
+      <div class="registration__fields">
+        <p class="registration__field">
+          <label for="inscripcion-marca">Marca</label>
+          <input
+            class="registration__control"
+            id="inscripcion-marca"
+            name="marca"
+            type="text"
+            pattern=".*\S.*"
+            required
+          />
+        </p>
 
-  <fieldset>
-    <legend>Datos del vehículo</legend>
+        <p class="registration__field">
+          <label for="inscripcion-modelo">Modelo</label>
+          <input
+            class="registration__control"
+            id="inscripcion-modelo"
+            name="modelo"
+            type="text"
+            pattern=".*\S.*"
+            required
+          />
+        </p>
 
-    <p>
-      <label for="inscripcion-marca">Marca</label>
-      <input id="inscripcion-marca" name="marca" type="text" pattern=".*\S.*" required />
-    </p>
+        <p class="registration__field">
+          <label for="inscripcion-anio">Año de fabricación</label>
+          <input
+            class="registration__control"
+            id="inscripcion-anio"
+            name="anio"
+            type="number"
+            min="1886"
+            [max]="currentYear"
+            required
+          />
+        </p>
 
-    <p>
-      <label for="inscripcion-modelo">Modelo</label>
-      <input id="inscripcion-modelo" name="modelo" type="text" pattern=".*\S.*" required />
-    </p>
+        <p class="registration__field">
+          <label for="inscripcion-categoria">Categoría</label>
+          <select
+            class="registration__control"
+            id="inscripcion-categoria"
+            name="categoria"
+            required
+          >
+            <option value="">Selecciona una categoría</option>
+            <option value="Turismo clásico">Turismo clásico</option>
+            <option value="Deportivo clásico">Deportivo clásico</option>
+          </select>
+        </p>
 
-    <p>
-      <label for="inscripcion-anio">Año de fabricación</label>
-      <input id="inscripcion-anio" name="anio" type="number" min="1886" [max]="currentYear" required />
-    </p>
+        <p class="registration__field">
+          <label for="inscripcion-potencia">Potencia (CV)</label>
+          <input
+            class="registration__control"
+            id="inscripcion-potencia"
+            name="potencia"
+            type="number"
+            min="1"
+            required
+          />
+        </p>
 
-    <p>
-      <label for="inscripcion-categoria">Categoría</label>
-      <select id="inscripcion-categoria" name="categoria" required>
-        <option value="">Selecciona una categoría</option>
-        <option value="Turismo clásico">Turismo clásico</option>
-        <option value="Deportivo clásico">Deportivo clásico</option>
-      </select>
-    </p>
+        <p class="registration__field">
+          <label for="inscripcion-cilindrada">Cilindrada (cm³)</label>
+          <input
+            class="registration__control"
+            id="inscripcion-cilindrada"
+            name="cilindrada"
+            type="number"
+            min="1"
+            required
+          />
+        </p>
 
-    <p>
-      <label for="inscripcion-potencia">Potencia (CV)</label>
-      <input id="inscripcion-potencia" name="potencia" type="number" min="1" required />
-    </p>
+        <p class="registration__field registration__field--wide">
+          <label for="inscripcion-historial">Descripción e historial</label>
+          <textarea
+            class="registration__control registration__control--multiline"
+            id="inscripcion-historial"
+            name="historial"
+            required
+          ></textarea>
+        </p>
+      </div>
+    </fieldset>
 
-    <p>
-      <label for="inscripcion-cilindrada">Cilindrada (cm³)</label>
-      <input id="inscripcion-cilindrada" name="cilindrada" type="number" min="1" required />
-    </p>
+    <p class="registration__text"><button type="submit">Enviar inscripción</button></p>
+  </form>
 
-    <p>
-      <label for="inscripcion-historial">Descripción e historial</label>
-      <textarea id="inscripcion-historial" name="historial" required></textarea>
-    </p>
-  </fieldset>
-
-  <p><button type="submit">Enviar inscripción</button></p>
-</form>
-
-<p role="status">{{ message() }}</p>
+  <p class="registration__text" role="status">{{ message() }}</p>
+</div>

@@ -1,31 +1,48 @@
-<h1>Catálogo de vehículos</h1>
+<div class="catalog">
+  <h1 class="catalog__heading">Catálogo de vehículos</h1>
 
-<fieldset>
-  <legend>Filtros del catálogo</legend>
+  <fieldset class="catalog__filters">
+    <legend>Filtros del catálogo</legend>
 
-  <p>
-    <label for="buscar-modelo">Marca o modelo</label>
-    <input #searchInput id="buscar-modelo" type="search" name="busqueda" (input)="searchText.set(searchInput.value)" />
-  </p>
+    <div class="catalog__fields">
+      <p class="catalog__field">
+        <label for="buscar-modelo">Marca o modelo</label>
+        <input
+          #searchInput
+          class="catalog__control"
+          id="buscar-modelo"
+          type="search"
+          name="busqueda"
+          (input)="searchText.set(searchInput.value)"
+        />
+      </p>
 
-  <p>
-    <label for="filtrar-categoria">Categoría</label>
-    <select #categorySelect id="filtrar-categoria" name="categoria"
-      (change)="selectedCategory.set(categorySelect.value)">
-      <option value="">Todas las categorías</option>
-      @for (category of categories; track category) {
-      <option [value]="category">{{ category }}</option>
+      <p class="catalog__field">
+        <label for="filtrar-categoria">Categoría</label>
+        <select
+          #categorySelect
+          class="catalog__control"
+          id="filtrar-categoria"
+          name="categoria"
+          (change)="selectedCategory.set(categorySelect.value)"
+        >
+          <option value="">Todas las categorías</option>
+          @for (category of categories; track category) {
+            <option [value]="category">{{ category }}</option>
+          }
+        </select>
+      </p>
+    </div>
+  </fieldset>
+
+  <section class="catalog__section">
+    <h2 class="catalog__heading">Vehículos participantes</h2>
+    <div class="catalog__vehicles">
+      @for (vehicle of filteredVehicles(); track vehicle.id) {
+        <app-vehicle-card [vehicle]="vehicle" />
+      } @empty {
+        <p class="catalog__empty">No se encontraron vehículos.</p>
       }
-    </select>
-  </p>
-  
-</fieldset>
-
-<section>
-  <h2>Vehículos participantes</h2>
-  @for (vehicle of filteredVehicles(); track vehicle.id) {
-  <app-vehicle-card [vehicle]="vehicle" />
-  } @empty {
-  <p>No se encontraron vehículos.</p>
-  }
-</section>
+    </div>
+  </section>
+</div>

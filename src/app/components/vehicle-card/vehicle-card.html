@@ -1,17 +1,25 @@
 @let item = vehicle();
 
-<article>
-  <h3>{{ item.name }}</h3>
-  <p>{{ item.description }}</p>
+<article class="vehicle-card">
+  <h3 class="vehicle-card__title">{{ item.name }}</h3>
+  <p class="vehicle-card__description">{{ item.description }}</p>
 
-  <dl>
-    <dt>Año</dt>
-    <dd>{{ item.year }}</dd>
-    <dt>Categoría</dt>
-    <dd>{{ item.category }}</dd>
-    <dt>Potencia</dt>
-    <dd>{{ item.powerCv }} CV</dd>
+  <dl class="vehicle-card__specs">
+    <div class="vehicle-card__spec">
+      <dt>Año</dt>
+      <dd class="vehicle-card__value">{{ item.year }}</dd>
+    </div>
+    <div class="vehicle-card__spec">
+      <dt>Categoría</dt>
+      <dd class="vehicle-card__value">{{ item.category }}</dd>
+    </div>
+    <div class="vehicle-card__spec">
+      <dt>Potencia</dt>
+      <dd class="vehicle-card__value">{{ item.powerCv }} CV</dd>
+    </div>
   </dl>
 
-  <a [routerLink]="['/vehiculo', item.id]">Ver ficha técnica de {{ item.name }}</a>
+  <a class="vehicle-card__link" [routerLink]="['/vehiculo', item.id]">
+    Ver ficha técnica de {{ item.name }}
+  </a>
 </article>

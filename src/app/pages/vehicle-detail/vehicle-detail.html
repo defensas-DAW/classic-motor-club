@@ -1,41 +1,42 @@
-@if (vehicle(); as vehicle) {
-  <article>
-    <h1>{{ vehicle.name }}</h1>
+<div class="vehicle-detail">
+  @if (vehicle(); as vehicle) {
+    <article class="vehicle-detail__article">
+      <h1 class="vehicle-detail__name">{{ vehicle.name }}</h1>
 
-    <section>
-      <h2>Ficha técnica</h2>
-      <dl>
-        <dt>Año</dt>
-        <dd>{{ vehicle.year }}</dd>
-        <dt>Categoría</dt>
-        <dd>{{ vehicle.category }}</dd>
-        <dt>Potencia</dt>
-        <dd>{{ vehicle.powerCv }} CV</dd>
-        <dt>Cilindrada</dt>
-        <dd>{{ vehicle.displacementCc }} cm³</dd>
-      </dl>
-    </section>
+      <section class="vehicle-detail__section">
+        <h2 class="vehicle-detail__heading">Ficha técnica</h2>
+        <dl class="vehicle-detail__data">
+          <dt>Año</dt>
+          <dd class="vehicle-detail__value">{{ vehicle.year }}</dd>
+          <dt>Categoría</dt>
+          <dd class="vehicle-detail__value">{{ vehicle.category }}</dd>
+          <dt>Potencia</dt>
+          <dd class="vehicle-detail__value">{{ vehicle.powerCv }} CV</dd>
+          <dt>Cilindrada</dt>
+          <dd class="vehicle-detail__value">{{ vehicle.displacementCc }} cm³</dd>
+        </dl>
+      </section>
 
-    <section>
-      <h2>Historial</h2>
-      <p>{{ vehicle.history }}</p>
-    </section>
+      <section class="vehicle-detail__section">
+        <h2 class="vehicle-detail__heading">Historial</h2>
+        <p class="vehicle-detail__history">{{ vehicle.history }}</p>
+      </section>
 
-    <section>
-      <h2>Datos del propietario</h2>
-      <dl>
-        <dt>Nombre</dt>
-        <dd>{{ vehicle.ownerName }}</dd>
-        <dt>Apellidos</dt>
-        <dd>{{ vehicle.ownerSurname }}</dd>
-        <dt>Correo electrónico</dt>
-        <dd>{{ vehicle.ownerEmail }}</dd>
-      </dl>
-    </section>
-  </article>
-} @else {
-  <h1>Vehículo no encontrado</h1>
-}
+      <section class="vehicle-detail__section vehicle-detail__section--owner">
+        <h2 class="vehicle-detail__heading">Datos del propietario</h2>
+        <dl class="vehicle-detail__data">
+          <dt>Nombre</dt>
+          <dd class="vehicle-detail__value">{{ vehicle.ownerName }}</dd>
+          <dt>Apellidos</dt>
+          <dd class="vehicle-detail__value">{{ vehicle.ownerSurname }}</dd>
+          <dt>Correo electrónico</dt>
+          <dd class="vehicle-detail__value">{{ vehicle.ownerEmail }}</dd>
+        </dl>
+      </section>
+    </article>
+  } @else {
+    <h1 class="vehicle-detail__heading">Vehículo no encontrado</h1>
+  }
 
-
-<p><a href="catalogo">Volver al catálogo de vehículos</a></p>
+  <p class="vehicle-detail__return"><a href="catalogo">Volver al catálogo de vehículos</a></p>
+</div>
