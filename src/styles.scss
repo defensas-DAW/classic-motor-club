@@ -1,1 +1,28 @@
-/* You can add global styles to this file, and also import other style files */
+@use 'styles/variables';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: variables.$color-cream;
+  color: variables.$color-text;
+  font-family: variables.$font-body;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: variables.$font-heading;
+}
+
+:focus-visible {
+  outline: 2px solid variables.$color-racing-green;
+  outline-offset: 2px;
+}
