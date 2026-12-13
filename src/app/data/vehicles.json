@@ -2,6 +2,7 @@
   {
     "id": "seat-600-d",
     "name": "SEAT 600 D",
+    "image": "images/vehicles/seat-600-d.webp",
     "year": 1965,
     "category": "Turismo clásico",
     "description": "Un coche urbano de dos puertas que popularizó el automóvil en España.",
@@ -16,6 +17,7 @@
   {
     "id": "alpine-a110",
     "name": "Alpine A110",
+    "image": "images/vehicles/alpine-a110.webp",
     "year": 1972,
     "category": "Deportivo clásico",
     "description": "Deportivo ligero de carrocería baja, conocido por su trayectoria en rallies.",
@@ -30,6 +32,7 @@
   {
     "id": "volkswagen-escarabajo",
     "name": "Volkswagen Escarabajo",
+    "image": "images/vehicles/volkswagen-escarabajo.webp",
     "year": 1970,
     "category": "Turismo clásico",
     "description": "Un turismo de carrocería redondeada y motor trasero.",

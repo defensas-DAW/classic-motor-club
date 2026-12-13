@@ -1,32 +1,32 @@
-import { Injectable, Signal, signal } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import vehicles from '../data/vehicles.json';
-import type { Vehicle } from '../models/vehicle';
+import { fallbackVehicleImage, type Vehicle } from '../models/vehicle';
 
 const registrationsKey = 'vehiculos-registrados';
 
 @Injectable({ providedIn: 'root' })
 export class VehicleService {
-
-  private readonly vehicleList = signal<readonly Vehicle[]>([
-    ...vehicles,
-    ...this.loadRegisteredVehicles(),
-  ]);
+  private readonly vehicleList = signal<readonly Vehicle[]>(vehicles);
   readonly vehicles = this.vehicleList.asReadonly();
 
-  addVehicle(vehicle: Vehicle): boolean {
-    const currentVehicles = this.vehicleList();
-
-    if (currentVehicles.some(v => v.id === vehicle.id)) {
-      return false;
-    }
-
-    const registeredVehicles = [
-      ...currentVehicles.slice(vehicles.length),
-      vehicle
-    ];
-
+  constructor() {
     try {
-      localStorage.setItem(registrationsKey, JSON.stringify(registeredVehicles));
+      this.vehicleList.set([...vehicles, ...this.loadRegisteredVehicles()]);
+    } catch {
+      // El catálogo original sigue disponible si falla el almacenamiento.
+    }
+  }
+
+  addVehicle(vehicle: Vehicle): boolean {
+    try {
+      const registeredVehicles = this.loadRegisteredVehicles();
+      const currentVehicles = [...vehicles, ...registeredVehicles];
+
+      if (currentVehicles.some((item) => item.id === vehicle.id)) {
+        return false;
+      }
+
+      localStorage.setItem(registrationsKey, JSON.stringify([...registeredVehicles, vehicle]));
       this.vehicleList.set([...currentVehicles, vehicle]);
       return true;
     } catch {
@@ -36,6 +36,15 @@ export class VehicleService {
 
   private loadRegisteredVehicles(): Vehicle[] {
     const saved = localStorage.getItem(registrationsKey);
-    return saved ? JSON.parse(saved) : [];
+    const records: unknown = JSON.parse(saved ?? '[]');
+    if (!Array.isArray(records)) {
+      throw new Error('Las inscripciones guardadas deben ser un array.');
+    }
+
+    return records.map((vehicle: Vehicle) => ({
+      ...vehicle,
+      image:
+        typeof vehicle.image === 'string' && vehicle.image ? vehicle.image : fallbackVehicleImage,
+    }));
   }
 }

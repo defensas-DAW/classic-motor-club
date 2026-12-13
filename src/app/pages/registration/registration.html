@@ -1,6 +1,6 @@
 <div class="registration">
   <h1 class="registration__heading">Inscripción al rally</h1>
-  <p class="registration__text">Todos los campos son obligatorios.</p>
+  <p class="registration__text">Todos los campos son obligatorios salvo la fotografía.</p>
 
   <form
     class="registration__form"
@@ -9,7 +9,7 @@
     (input)="message.set('')"
   >
     <fieldset class="registration__group">
-      <legend>Datos del participante</legend>
+      <legend class="registration__legend">Datos del participante</legend>
       <div class="registration__fields">
         <p class="registration__field">
           <label for="inscripcion-nombre">Nombre</label>
@@ -52,7 +52,7 @@
     </fieldset>
 
     <fieldset class="registration__group">
-      <legend>Datos del vehículo</legend>
+      <legend class="registration__legend">Datos del vehículo</legend>
       <div class="registration__fields">
         <p class="registration__field">
           <label for="inscripcion-marca">Marca</label>
@@ -138,10 +138,27 @@
             required
           ></textarea>
         </p>
+
+        <p class="registration__field registration__field--wide">
+          <label for="inscripcion-imagen">Fotografía del vehículo</label>
+          <input
+            class="registration__control"
+            id="inscripcion-imagen"
+            name="imagen"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            aria-describedby="inscripcion-imagen-ayuda"
+          />
+          <small id="inscripcion-imagen-ayuda">JPG, PNG o WebP. Máximo 500 KB.</small>
+        </p>
       </div>
     </fieldset>
 
-    <p class="registration__text"><button type="submit">Enviar inscripción</button></p>
+    <p class="registration__text">
+      <button class="registration__button" type="submit" [disabled]="saving()">
+        Enviar inscripción
+      </button>
+    </p>
   </form>
 
   <p class="registration__text" role="status">{{ message() }}</p>

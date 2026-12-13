@@ -1,6 +1,12 @@
 @let item = vehicle();
 
 <article class="vehicle-card">
+  <img class="vehicle-card__image" [src]="item.image" [alt]="
+      item.image === fallbackImage
+        ? 'Ilustración de un automóvil clásico'
+        : 'Fotografía de ' + item.name
+    " width="600" height="400" loading="lazy" />
+    
   <h3 class="vehicle-card__title">{{ item.name }}</h3>
   <p class="vehicle-card__description">{{ item.description }}</p>
 

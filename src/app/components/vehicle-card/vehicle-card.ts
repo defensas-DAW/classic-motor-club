@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import type { Vehicle } from '../../models/vehicle';
+import { fallbackVehicleImage, type Vehicle } from '../../models/vehicle';
 
 @Component({
   imports: [RouterLink],
@@ -10,4 +10,5 @@ import type { Vehicle } from '../../models/vehicle';
 })
 export class VehicleCard {
   readonly vehicle = input.required<Vehicle>();
+  protected readonly fallbackImage = fallbackVehicleImage;
 }

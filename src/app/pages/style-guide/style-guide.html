@@ -5,14 +5,20 @@
     <section class="style-guide__section">
       <h2 class="style-guide__heading">Paleta cromática</h2>
       <dl class="style-guide__data">
-        <dt>Cuero</dt>
-        <dd class="style-guide__value"><code>#704A36</code></dd>
-        <dt>Cromado</dt>
-        <dd class="style-guide__value"><code>#C0C0C0</code></dd>
-        <dt>Verde carreras</dt>
-        <dd class="style-guide__value"><code>#004225</code></dd>
-        <dt>Burdeos</dt>
-        <dd class="style-guide__value"><code>#6D2437</code></dd>
+        @for (color of palette; track color.name) {
+          <dt>
+            {{ color.label }}
+            <code class="style-guide__token-name">{{ '$' + color.name }}</code>
+          </dt>
+          <dd class="style-guide__value">
+            <code
+              class="style-guide__swatch"
+              [class.style-guide__swatch--dark]="color.dark"
+              [style.background-color]="tokenValues()[color.name]"
+              >{{ tokenValues()[color.name] }}</code
+            >
+          </dd>
+        }
       </dl>
     </section>
 
@@ -23,54 +29,66 @@
       <p class="style-guide__text">
         Texto de ejemplo para las descripciones del catálogo y del programa.
       </p>
+      <dl class="style-guide__data">
+        @for (token of fontTokens; track token) {
+          <dt>
+            <code>{{ '$' + token }}</code>
+          </dt>
+          <dd class="style-guide__value">
+            <code>{{ tokenValues()[token] }}</code>
+          </dd>
+        }
+      </dl>
     </section>
 
     <section class="style-guide__section">
       <h2 class="style-guide__heading">Botones</h2>
       <p class="style-guide__text">
-        Prueba el botón en reposo, al pasar el puntero, al enfocarlo con Tab y al pulsarlo.
+        Prueba el botón normal, pasa el puntero (hover), enfócalo con Tab (focus) o mantenlo pulsado
+        (active).
       </p>
       <div class="style-guide__buttons">
-        <button type="button">Botón de ejemplo</button>
-        <button type="button" disabled>Botón deshabilitado</button>
+        <button class="registration__button" type="button">Botón de ejemplo</button>
+        <button class="registration__button" type="button" disabled>Botón deshabilitado</button>
       </div>
     </section>
 
     <section class="style-guide__section">
-      <h2 class="style-guide__heading">Componentes base</h2>
+      <h2 class="style-guide__heading">Componentes y enlaces</h2>
       @if (exampleVehicle; as vehicle) {
         <app-vehicle-card [vehicle]="vehicle" />
       }
+      <a class="style-guide__link" routerLink="/catalogo">Consultar el catálogo</a>
     </section>
 
     <section class="style-guide__section style-guide__section--form">
       <h2 class="style-guide__heading">Controles de formulario</h2>
-      <fieldset class="style-guide__fieldset">
-        <legend>Campos de ejemplo</legend>
+      <fieldset class="style-guide__fieldset registration__group">
+        <legend class="registration__legend">Campos de ejemplo</legend>
         <div class="style-guide__fields">
           <p class="style-guide__field">
             <label for="guia-busqueda">Marca o modelo</label>
-            <input class="style-guide__control" id="guia-busqueda" type="search" />
+            <input class="registration__control" id="guia-busqueda" type="search" />
           </p>
 
           <p class="style-guide__field">
             <label for="guia-nombre">Nombre</label>
-            <input class="style-guide__control" id="guia-nombre" type="text" />
+            <input class="registration__control" id="guia-nombre" type="text" />
           </p>
 
           <p class="style-guide__field">
             <label for="guia-correo">Correo electrónico</label>
-            <input class="style-guide__control" id="guia-correo" type="email" required />
+            <input class="registration__control" id="guia-correo" type="email" required />
           </p>
 
           <p class="style-guide__field">
             <label for="guia-anio">Año de fabricación</label>
-            <input class="style-guide__control" id="guia-anio" type="number" min="1886" />
+            <input class="registration__control" id="guia-anio" type="number" min="1886" />
           </p>
 
           <p class="style-guide__field">
             <label for="guia-categoria">Categoría</label>
-            <select class="style-guide__control" id="guia-categoria">
+            <select class="registration__control" id="guia-categoria">
               <option value="">Todas</option>
               <option>Turismo clásico</option>
               <option>Deportivo clásico</option>
@@ -79,7 +97,22 @@
 
           <p class="style-guide__field">
             <label for="guia-historial">Descripción e historial</label>
-            <textarea class="style-guide__control" id="guia-historial"></textarea>
+            <textarea
+              class="registration__control registration__control--multiline"
+              id="guia-historial"
+            ></textarea>
+          </p>
+
+          <p class="style-guide__field registration__field registration__field--wide">
+            <label for="guia-imagen">Fotografía del vehículo</label>
+            <input
+              class="registration__control"
+              id="guia-imagen"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              aria-describedby="guia-imagen-ayuda"
+            />
+            <small id="guia-imagen-ayuda">JPG, PNG o WebP. Máximo 500 KB.</small>
           </p>
         </div>
       </fieldset>
@@ -88,8 +121,8 @@
     <section class="style-guide__section">
       <h2 class="style-guide__heading">Listas y horarios</h2>
       <ol class="style-guide__list">
-        <li><time datetime="09:30">09:30</time> Salida del rally.</li>
-        <li><time datetime="11:00">11:00</time> Punto de control.</li>
+        <li><time class="style-guide__time" datetime="09:30">09:30</time> Salida del rally.</li>
+        <li><time class="style-guide__time" datetime="11:00">11:00</time> Punto de control.</li>
       </ol>
     </section>
 
@@ -97,13 +130,27 @@
       <h2 class="style-guide__heading">Mensajes de estado</h2>
       <dl class="style-guide__data">
         <dt>Confirmación</dt>
-        <dd class="style-guide__value">
-          Inscripción confirmada. El vehículo ya está en el catálogo.
-        </dd>
+        <dd class="style-guide__value">El vehículo ya está en el catálogo!!</dd>
         <dt>Sin resultados</dt>
-        <dd class="style-guide__value">No se encontraron vehículos con estos filtros.</dd>
+        <dd class="style-guide__value style-guide__value--empty">No se encontraron vehículos.</dd>
         <dt>Error</dt>
-        <dd class="style-guide__value">No se pudo guardar la inscripción.</dd>
+        <dd class="style-guide__value">
+          No se pudo guardar la inscripción en el almacenamiento del navegador.
+        </dd>
+      </dl>
+    </section>
+
+    <section class="style-guide__section">
+      <h2 class="style-guide__heading">Espaciado y puntos de ruptura</h2>
+      <dl class="style-guide__data">
+        @for (token of layoutTokens; track token) {
+          <dt>
+            <code>{{ '$' + token }}</code>
+          </dt>
+          <dd class="style-guide__value">
+            <code>{{ tokenValues()[token] }}</code>
+          </dd>
+        }
       </dl>
     </section>
   </div>

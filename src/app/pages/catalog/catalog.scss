@@ -1,7 +1,9 @@
+@use '../../../styles/variables';
+
 .catalog {
   display: grid;
-  gap: 1.5rem;
-  padding-block: 1rem;
+  gap: variables.$spacing-lg;
+  padding-block: variables.$spacing-base;
 
   &__heading,
   &__filters,
@@ -12,44 +14,67 @@
 
   &__filters {
     min-width: 0;
-    padding: 0.75rem;
+    padding: variables.$spacing-md;
+    border: 1px solid variables.$color-red;
+  }
+
+  &__heading {
+    color: variables.$color-racing-green;
+  }
+
+  &__legend {
+    padding-inline: variables.$spacing-xs;
+    color: variables.$color-leather-brown;
+    font-family: variables.$font-heading;
+    font-weight: 700;
   }
 
   &__fields,
   &__section,
   &__vehicles {
     display: grid;
-    gap: 0.75rem;
+    gap: variables.$spacing-md;
   }
 
   &__field {
     display: grid;
-    gap: 0.25rem;
+    gap: variables.$spacing-xs;
   }
 
   &__control {
     box-sizing: border-box;
     width: 100%;
     min-width: 0;
+    padding: variables.$spacing-xs variables.$spacing-sm;
+    border: 1px solid variables.$color-red;
+    background-color: variables.$color-cream;
+    color: variables.$color-text;
+    font: inherit;
   }
 
   &__empty {
     grid-column: 1 / -1;
+    color: variables.$color-leather-brown;
   }
 
-  @media (min-width: 768px) {
+  &__credits {
+    justify-self: start;
+    color: variables.$color-racing-green;
+  }
+
+  @media (min-width: variables.$breakpoint-tablet) {
     &__fields {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
+      gap: variables.$spacing-base;
     }
 
     &__vehicles {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.5rem;
+      gap: variables.$spacing-lg;
     }
   }
 
-  @media (min-width: 1440px) {
+  @media (min-width: variables.$breakpoint-desktop) {
     &__vehicles {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }

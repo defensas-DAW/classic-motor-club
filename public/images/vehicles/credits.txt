@@ -1,0 +1,13 @@
+alpine-a110.webp
+1972 Alpine A110 1600 S, Tour Auto 2015, Toulouse
+Autor: Handelsgeselschaft
+Fuente: https://commons.wikimedia.org/wiki/File:1972_Alpine_A110_1600_S,_Tour_Auto_2015,_Toulouse.jpg
+Licencia: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+Cambios: reducción a 960 px de ancho y conversión a WebP.
+
+volkswagen-escarabajo.webp
+VW 1302S (1970) 1584cc
+Autor: Andrew Bone
+Fuente: https://commons.wikimedia.org/wiki/File:VW_1302S_(1970)_1584cc_(33997864022).jpg
+Licencia: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+Cambios: reducción a 960 px de ancho y conversión a WebP.

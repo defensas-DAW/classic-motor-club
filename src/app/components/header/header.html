@@ -1,13 +1,22 @@
 <header class="navbar">
-  <p class="navbar__title">I Rally & Concentración Histórica Classic Motor</p>
+  <a class="navbar__brand" routerLink="/">
+    <img
+      class="navbar__logo"
+      src="images/logo.webp"
+      alt="Ilustración de un motor rojo"
+      width="192"
+      height="172"
+    />
+    <p class="navbar__title">I Rally & Concentración Histórica Classic Motor</p>
+  </a>
 
   <nav aria-label="Navegación principal">
     <ul class="navbar__links">
-      <li><a class="navbar__link" href="./">Inicio</a></li>
-      <li><a class="navbar__link" href="catalogo">Catálogo de vehículos</a></li>
-      <li><a class="navbar__link" href="itinerario">Itinerario</a></li>
-      <li><a class="navbar__link" href="inscripcion">Inscripción</a></li>
-      <li><a class="navbar__link" href="guia-estilo">Guía de estilo</a></li>
+      <li><a class="navbar__link" routerLink="/">Inicio</a></li>
+      <li><a class="navbar__link" routerLink="/catalogo">Catálogo de vehículos</a></li>
+      <li><a class="navbar__link" routerLink="/itinerario">Itinerario</a></li>
+      <li><a class="navbar__link" routerLink="/inscripcion">Inscripción</a></li>
+      <li><a class="navbar__link" routerLink="/guia-estilo">Guía de estilo</a></li>
     </ul>
   </nav>
 </header>

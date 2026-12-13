@@ -1,6 +1,9 @@
+export const fallbackVehicleImage = 'images/vehicles/placeholder.webp';
+
 export interface Vehicle {
   id: string;
   name: string;
+  image: string;
   year: number;
   category: string;
   description: string;

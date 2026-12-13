@@ -1,7 +1,13 @@
+@use '../../../styles/variables';
+
 .footer {
-  padding-block: 1rem;
+  padding-block: variables.$spacing-base;
+  border-top: 1px solid variables.$color-red;
+  color: variables.$color-leather-brown;
 
   &__organizer {
     margin: 0;
+    font-family: variables.$font-heading;
+    padding-left: variables.$spacing-base;
   }
 }

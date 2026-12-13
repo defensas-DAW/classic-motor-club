@@ -1,8 +1,10 @@
+@use '../../../styles/variables';
+
 .registration {
   display: grid;
-  gap: 1rem;
+  gap: variables.$spacing-base;
   max-width: 56rem;
-  padding-block: 1rem;
+  padding-block: variables.$spacing-base;
 
   &__heading,
   &__text,
@@ -11,20 +13,32 @@
     margin: 0;
   }
 
+  &__heading {
+    color: variables.$color-racing-green;
+  }
+
   &__form,
   &__fields {
     display: grid;
-    gap: 0.75rem;
+    gap: variables.$spacing-md;
   }
 
   &__group {
     min-width: 0;
-    padding: 0.75rem;
+    padding: variables.$spacing-md;
+    border: 1px solid variables.$color-red;
+  }
+
+  &__legend {
+    padding-inline: variables.$spacing-xs;
+    color: variables.$color-leather-brown;
+    font-family: variables.$font-heading;
+    font-weight: 700;
   }
 
   &__field {
     display: grid;
-    gap: 0.25rem;
+    gap: variables.$spacing-xs;
   }
 
   &__control {
@@ -32,20 +46,47 @@
     width: 100%;
     min-width: 0;
     max-width: 100%;
+    padding: variables.$spacing-xs variables.$spacing-sm;
+    border: 1px solid variables.$color-red;
+    background-color: variables.$color-cream;
+    color: variables.$color-text;
+    font: inherit;
   }
 
   &__control--multiline {
     min-height: 6rem;
   }
 
-  @media (min-width: 768px) {
+  &__button {
+    padding: variables.$spacing-sm variables.$spacing-base;
+    border: 1px solid variables.$color-red;
+    background-color: variables.$color-racing-green;
+    color: variables.$color-cream;
+    font: inherit;
+    font-weight: 700;
+
+    &:hover {
+      background-color: variables.$color-leather-brown;
+    }
+
+    &:active {
+      background-color: variables.$color-text;
+    }
+
+    &:disabled {
+      background-color: variables.$color-chrome;
+      color: variables.$color-text;
+    }
+  }
+
+  @media (min-width: variables.$breakpoint-tablet) {
     &__form {
-      gap: 1rem;
+      gap: variables.$spacing-base;
     }
 
     &__fields {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
+      gap: variables.$spacing-base;
     }
 
     &__field--wide {

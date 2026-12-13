@@ -2,6 +2,17 @@
   @if (vehicle(); as vehicle) {
     <article class="vehicle-detail__article">
       <h1 class="vehicle-detail__name">{{ vehicle.name }}</h1>
+      <img
+        class="vehicle-detail__image"
+        [src]="vehicle.image"
+        [alt]="
+          vehicle.image === fallbackImage
+            ? 'Ilustración de un automóvil clásico'
+            : 'Fotografía de ' + vehicle.name
+        "
+        width="720"
+        height="480"
+      />
 
       <section class="vehicle-detail__section">
         <h2 class="vehicle-detail__heading">Ficha técnica</h2>
@@ -38,5 +49,7 @@
     <h1 class="vehicle-detail__heading">Vehículo no encontrado</h1>
   }
 
-  <p class="vehicle-detail__return"><a href="catalogo">Volver al catálogo de vehículos</a></p>
+  <p class="vehicle-detail__return">
+    <a class="vehicle-detail__link" routerLink="/catalogo">Volver al catálogo de vehículos</a>
+  </p>
 </div>
