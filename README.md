@@ -1,59 +1,39 @@
-# ClassicMotor
+# Classic Motor Club
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.4.
+Web del I Rally & Concentración Histórica Classic Motor, una jornada de regularidad y exhibición de automóviles clásicos.
 
-## Development server
+- [Repositorio en GitHub](https://github.com/defensas-DAW/classic-motor-club)
+- [Despliegue en Vercel](https://classic-motor-club-two.vercel.app/)
 
-To start a local development server, run:
+## Tecnologías y funcionalidades
 
-```bash
-ng serve
-```
+La aplicación está hecha con Angular 22 y TypeScript. Usa componentes standalone, `provideRouter` para la navegación y Signals con `computed()` para filtrar el catálogo. La interfaz se adapta a móvil, tableta y escritorio con HTML semántico, SCSS, BEM, Flexbox y CSS Grid.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Portada con vehículos destacados y un mapa del punto de encuentro.
+- Catálogo con datos de un JSON local, filtros por marca o modelo y por categoría, y fichas con datos técnicos e historial.
+- Programa del rally con horarios y un mapa del recorrido.
+- Formulario de inscripción con validación y fotografía opcional. Los datos y las fotos se guardan en el navegador mediante `localStorage`.
+- Guía de estilo en `/guia-estilo` con los colores, la tipografía, los espaciados y ejemplos de botones y componentes.
 
-## Code scaffolding
+## Instalación y ejecución local
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Usa Git, Node.js 24 (a partir de la versión 24.15) y npm.
 
 ```bash
-ng generate --help
+git clone https://github.com/defensas-DAW/classic-motor-club.git
+cd classic-motor-club
+npm ci
+npm start
 ```
 
-## Building
+Abre [http://localhost:4200/](http://localhost:4200/) en el navegador.
 
-To build the project run:
+## Uso de herramientas de apoyo e inteligencia artificial
 
-```bash
-ng build
-```
+Usé ChatGPT (GPT 6.2) en modo conversacional para consultar dudas sobre Angular y la arquitectura del proyecto.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Usé Codex para comprobar el funcionamiento y revisar el cumplimiento de la rúbrica. La revisión incluyó la compilación, la navegación, los filtros del catálogo, la persistencia de inscripciones con fotografía y la visualización a 375, 768 y 1440 px. Codex también ayudó con las correcciones de navegación, estilos y accesibilidad detectadas en la revisión.
 
-## Running unit tests
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+El alumno debe ser capaz de explicar y modificar en directo cualquier parte de su código; lo que no sepa explicar no se considerará de su autoría.
